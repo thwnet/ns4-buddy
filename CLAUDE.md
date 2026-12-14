@@ -1,0 +1,42 @@
+# CLAUDE.md – Website NS4 Buddy
+
+**Jede Sitzung (lokal auf dem Mac oder in der Cloud) trägt neues, dauerhaftes Wissen hier in CLAUDE.md nach**, im selben PR wie die Arbeit. Lokale Claude-Code-Sitzungen sehen kein Projektgedächtnis, nur diese Datei.
+
+Antworten auf Deutsch, Schweizer Schreibung (ss statt ß).
+
+## Zweck
+
+Produktseite der App NS4 Buddy (iPad und Android) mit Datenschutzerklärung. Live: https://thwnet.github.io/ns4-buddy/
+
+Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt es unter `~/dev/music-apps/ns4-buddy-website`. Der Mac-Ordner `~/dev/music-apps/ns4-buddy` ist dagegen die iPad-App (`thwnet/iPad-NS4`).
+
+## Aufbau
+
+- `index.html`: die ganze Seite, statisch, ohne Build, ohne Framework. CSS und JS stehen inline, Logo und Titelbild als Base64 eingebettet (Datei ist darum gross).
+- `datenschutz.html`: Datenschutz, je Sprache ein Abschnitt mit Anker `#en`, `#de`, `#it`, `#es`.
+- `bilder/`: Screenshots, Store-Badges.
+- `.nojekyll`: GitHub Pages liefert die Dateien unverändert aus.
+
+## Sprachen und Darstellung
+
+- Vier Sprachen: Englisch (Standard), Deutsch, Italienisch, Spanisch. Jedes übersetzte Element trägt `data-de`, `data-en`, `data-it`, `data-es`, der Textinhalt ist der englische. Neue Texte immer in allen vier Sprachen.
+- Für `aria-label` gibt es `data-label-<sprache>`.
+- Sprache in `localStorage` `ns4-lang`, Hell/Dunkel in `ns4-theme` (Standard dunkel).
+- Das Video (YouTube, youtube-nocookie) lädt erst nach dem Tipp.
+
+## Deploy
+
+GitHub Pages aus `main`, Stammordner. Ein Merge in `main` ist nach etwa einer Minute live. Kein Build-Schritt. Lokal prüfen: `index.html` im Browser öffnen oder `python3 -m http.server`.
+
+## Bezug zu den Apps
+
+- Die Datenschutz-URL `https://thwnet.github.io/ns4-buddy/datenschutz.html` ist die Datenschutz-Adresse für App Store und Play Store. Dateiname und Anker nicht ändern.
+- Die Android-App verlinkt die Seite in der Hilfe (`HelpScreen.kt`, `WEBSITE`), die iPad-App hat seit 1.6.6 ebenfalls einen Link zur Produktseite in der Hilfe.
+- Store-Links: App Store `id6820292814`, Google Play `com.twa03.ns4buddy`.
+- Inhalt folgt den Apps: Neue Funktionen der iPad-App (`thwnet/iPad-NS4`, `docs/ENTWICKLUNG.md`) oder der Android-App (`thwnet/NS4-Buddy-Android`) hier nachführen, wenn sie für Nutzer sichtbar sind oder Daten betreffen (Datenschutz).
+
+## Arbeitsweise
+
+- Gearbeitet wird gegen `main`. Änderungen über einen PR gegen `main`.
+- Bei einer PR-Nummer immer den Branch dazuschreiben (z.B. «PR 2, Branch loopstation-screenshot»).
+- Commit-Texte kurz, ein Satz, was die Seite jetzt sagt oder zeigt.
