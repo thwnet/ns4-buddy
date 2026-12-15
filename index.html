@@ -110,6 +110,37 @@
     .stores a { display: block; line-height: 0; }
     .stores img { height: 48px; width: auto; margin: 0; border-radius: 0; }
     article p { margin: 0.75rem 0; color: var(--muted); }
+    article h2 { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; margin: 2.8rem 0 0.7rem; }
+    .faq details { border-top: 1px solid var(--chip); }
+    .faq details:last-of-type { border-bottom: 1px solid var(--chip); }
+    .faq summary {
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+      padding: 0.85rem 2.2rem 0.85rem 0;
+      font-weight: 550;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "";
+      position: absolute; right: 0.4rem; top: 50%;
+      width: 0.5rem; height: 0.5rem;
+      border-right: 2px solid var(--soft);
+      border-bottom: 2px solid var(--soft);
+      transform: translateY(-70%) rotate(45deg);
+      transition: transform 0.2s;
+    }
+    .faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+    .faq summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+    .faq details p { margin: 0 0 1rem; }
+    .social { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .social a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--chip); color: var(--chip-text);
+      text-decoration: none; border-radius: 10px;
+      padding: 0.5rem 0.9rem; font-size: 0.95rem;
+    }
+    .social svg { width: 1.25rem; height: 1.25rem; flex: none; }
     footer {
       padding: 0.5rem 0 3rem;
       color: var(--faint);
@@ -201,6 +232,50 @@
         <figcaption data-de="Die Hilfe in der App." data-en="Help inside the app." data-it="La guida nell’app." data-es="La ayuda dentro de la app.">Help inside the app.</figcaption>
       </figure>
     </div>
+
+    <section class="faq" id="faq">
+      <h2 data-de="Häufige Fragen" data-en="Frequently asked questions" data-it="Domande frequenti" data-es="Preguntas frecuentes">Frequently asked questions</h2>
+      <details>
+        <summary data-de="Mit welchen Instrumenten funktioniert NS4 Buddy?" data-en="Which instruments does NS4 Buddy work with?" data-it="Con quali strumenti funziona NS4 Buddy?" data-es="¿Con qué instrumentos funciona NS4 Buddy?">Which instruments does NS4 Buddy work with?</summary>
+        <p data-de="Mit dem Nord Stage 4 und dem Nord Stage 3. Dein Modell wählst du in den Einstellungen." data-en="With the Nord Stage 4 and the Nord Stage 3. You choose your model in the settings." data-it="Con il Nord Stage 4 e il Nord Stage 3. Scegli il tuo modello nelle impostazioni." data-es="Con el Nord Stage 4 y el Nord Stage 3. Eliges tu modelo en los ajustes.">With the Nord Stage 4 and the Nord Stage 3. You choose your model in the settings.</p>
+      </details>
+      <details>
+        <summary data-de="Auf welchen Geräten läuft die App?" data-en="Which devices does the app run on?" data-it="Su quali dispositivi funziona l’app?" data-es="¿En qué dispositivos funciona la app?">Which devices does the app run on?</summary>
+        <p data-de="Auf dem iPad und auf Android. Du findest sie im App Store und bei Google Play." data-en="On the iPad and on Android. You find it on the App Store and on Google Play." data-it="Su iPad e su Android. La trovi nell’App Store e su Google Play." data-es="En el iPad y en Android. La encuentras en el App Store y en Google Play.">On the iPad and on Android. You find it on the App Store and on Google Play.</p>
+      </details>
+      <details>
+        <summary data-de="Wie verbinde ich das Gerät mit dem Nord Stage?" data-en="How do I connect my device to the Nord Stage?" data-it="Come collego il dispositivo al Nord Stage?" data-es="¿Cómo conecto el dispositivo al Nord Stage?">How do I connect my device to the Nord Stage?</summary>
+        <p data-de="Am einfachsten mit einem USB-C-auf-USB-B-Kabel direkt ans Instrument. Die App sendet MIDI auch über Bluetooth oder Netzwerk-MIDI, wenn das System es bereitstellt." data-en="The easiest way is a USB-C to USB-B cable straight into the instrument. The app also sends MIDI over Bluetooth or network MIDI when the system provides it." data-it="Il modo più semplice è un cavo da USB-C a USB-B direttamente nello strumento. L’app invia MIDI anche via Bluetooth o MIDI di rete, se il sistema lo mette a disposizione." data-es="Lo más sencillo es un cable de USB-C a USB-B directamente al instrumento. La app también envía MIDI por Bluetooth o MIDI en red, si el sistema lo ofrece.">The easiest way is a USB-C to USB-B cable straight into the instrument. The app also sends MIDI over Bluetooth or network MIDI when the system provides it.</p>
+      </details>
+      <details>
+        <summary data-de="Was kostet NS4 Buddy?" data-en="What does NS4 Buddy cost?" data-it="Quanto costa NS4 Buddy?" data-es="¿Cuánto cuesta NS4 Buddy?">What does NS4 Buddy cost?</summary>
+        <p data-de="Sechzig Tage ab dem ersten Download kannst du alles ausprobieren und einrichten. Danach spielen deine Setlists weiter. Zum Einrichten und für neue Setlists brauchst du dann einen einmaligen Kauf, kein Abo. Bezahlt wird über Apple oder Google." data-en="For sixty days from the first download you can try and set up everything. After that your setlists keep playing. Editing and new setlists then need a one-time purchase, no subscription. Payment goes through Apple or Google." data-it="Per sessanta giorni dal primo download puoi provare e impostare tutto. Poi le tue setlist continuano a suonare. Per modificare e creare nuove setlist serve allora un acquisto unico, senza abbonamento. Il pagamento passa da Apple o Google." data-es="Durante sesenta días desde la primera descarga puedes probar y configurar todo. Después tus setlists siguen sonando. Para editar y crear setlists nuevas necesitas entonces una compra única, sin suscripción. El pago se hace a través de Apple o Google.">For sixty days from the first download you can try and set up everything. After that your setlists keep playing. Editing and new setlists then need a one-time purchase, no subscription. Payment goes through Apple or Google.</p>
+      </details>
+      <details>
+        <summary data-de="Brauche ich ein Konto?" data-en="Do I need an account?" data-it="Mi serve un account?" data-es="¿Necesito una cuenta?">Do I need an account?</summary>
+        <p data-de="Nein. Die App verlangt keine Anmeldung und zeigt keine Werbung. Deine Setlists, Noten und Aufnahmen bleiben auf deinem Gerät." data-en="No. The app asks for no sign-in and shows no ads. Your setlists, sheet music and recordings stay on your device." data-it="No. L’app non chiede un accesso e non mostra pubblicità. Setlist, spartiti e registrazioni restano sul tuo dispositivo." data-es="No. La app no pide iniciar sesión y no muestra publicidad. Tus setlists, partituras y grabaciones se quedan en tu dispositivo.">No. The app asks for no sign-in and shows no ads. Your setlists, sheet music and recordings stay on your device.</p>
+      </details>
+      <details>
+        <summary data-de="Wie sichere ich meine Setlists oder bringe sie auf ein anderes Gerät?" data-en="How do I back up my setlists or move them to another device?" data-it="Come faccio il backup delle setlist o le porto su un altro dispositivo?" data-es="¿Cómo guardo mis setlists o las paso a otro dispositivo?">How do I back up my setlists or move them to another device?</summary>
+        <p data-de="In den Einstellungen schreibt eine Sicherung alles in eine Datei, die du wiederherstellen kannst. Einzelne Setlists und Loops kannst du auch exportieren und auf einem anderen Gerät importieren." data-en="In the settings, a backup writes everything into one file that you can restore. You can also export single setlists and loops and import them on another device." data-it="Nelle impostazioni un backup scrive tutto in un file che puoi ripristinare. Puoi anche esportare singole setlist e loop e importarli su un altro dispositivo." data-es="En los ajustes, una copia de seguridad guarda todo en un archivo que puedes restaurar. También puedes exportar setlists y loops sueltos e importarlos en otro dispositivo.">In the settings, a backup writes everything into one file that you can restore. You can also export single setlists and loops and import them on another device.</p>
+      </details>
+      <details>
+        <summary data-de="Nimmt die Loopstation Ton auf?" data-en="Does the Loopstation record audio?" data-it="La Loopstation registra l’audio?" data-es="¿La Loopstation graba audio?">Does the Loopstation record audio?</summary>
+        <p data-de="Nein. Sie nimmt MIDI auf: Noten, Modulationsrad und Pitchbend. Den Klang macht dein Nord Stage. Die Loopstation ist noch in der Beta." data-en="No. It records MIDI: notes, modulation wheel and pitch bend. Your Nord Stage makes the sound. The Loopstation is still in beta." data-it="No. Registra MIDI: note, ruota di modulazione e pitch bend. Il suono lo fa il tuo Nord Stage. La Loopstation è ancora in beta." data-es="No. Graba MIDI: notas, rueda de modulación y pitch bend. El sonido lo hace tu Nord Stage. La Loopstation todavía está en beta.">No. It records MIDI: notes, modulation wheel and pitch bend. Your Nord Stage makes the sound. The Loopstation is still in beta.</p>
+      </details>
+      <details>
+        <summary data-de="Etwas funktioniert nicht. Was tun?" data-en="Something doesn’t work. What can I do?" data-it="Qualcosa non funziona. Cosa faccio?" data-es="Algo no funciona. ¿Qué hago?">Something doesn’t work. What can I do?</summary>
+        <p data-de="Tippe oben auf «Problem melden» und beschreibe, was passiert und was du erwartet hättest. Die Meldung geht per E-Mail an den Entwickler." data-en="Tap “Report a problem” at the top and describe what happens and what you expected instead. The report goes to the developer by email." data-it="Tocca «Segnala un problema» in alto e descrivi cosa succede e cosa ti aspettavi. La segnalazione arriva allo sviluppatore per e-mail." data-es="Toca «Informar de un problema» arriba y describe qué pasa y qué esperabas. El aviso llega al desarrollador por correo.">Tap “Report a problem” at the top and describe what happens and what you expected instead. The report goes to the developer by email.</p>
+      </details>
+    </section>
+
+    <section class="follow" id="follow">
+      <h2 data-de="Folge SGTM" data-en="Follow SGTM" data-it="Segui SGTM" data-es="Sigue a SGTM">Follow SGTM</h2>
+      <p data-de="Videos zu NS4 Buddy und Neuigkeiten zu unseren Apps für Musiker." data-en="Videos about NS4 Buddy and news about our apps for musicians." data-it="Video su NS4 Buddy e novità sulle nostre app per musicisti." data-es="Vídeos sobre NS4 Buddy y novedades de nuestras apps para músicos.">Videos about NS4 Buddy and news about our apps for musicians.</p>
+      <p class="social">
+        <a href="https://www.youtube.com/@SGTMapps"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg><span>YouTube</span></a>
+      </p>
+    </section>
 
   </article>
 

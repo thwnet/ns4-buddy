@@ -24,6 +24,11 @@ Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt
 - Sprache in `localStorage` `ns4-lang`, Hell/Dunkel in `ns4-theme` (Standard dunkel).
 - Das Video (YouTube, youtube-nocookie) lädt erst nach dem Tipp.
 
+## Abschnitte unter den Screenshots
+
+- FAQ (`#faq`): `<details>`/`<summary>`, öffnet beim Tipp, ohne JS. Die Antworten stützen sich auf `datenschutz.html` (Kauf nach 60 Tagen, kein Konto, Daten auf dem Gerät, Sicherung, Export). Ändert sich dort etwas, die FAQ mitziehen. Antworten bleiben reiner Text, weil die Sprachumschaltung `textContent` setzt.
+- «Follow SGTM» (`#follow`): Link zum YouTube-Kanal der Dachmarke SGTM, `https://www.youtube.com/@SGTMapps`. Facebook ist vorerst bewusst weggelassen (Stand 15. Dezember 2026). Das Symbol steht als SVG im Link, der übersetzbare Text in einem `<span>`.
+
 ## Deploy
 
 GitHub Pages aus `main`, Stammordner. Ein Merge in `main` ist nach etwa einer Minute live. Kein Build-Schritt. Lokal prüfen: `index.html` im Browser öffnen oder `python3 -m http.server`.
