@@ -6,7 +6,7 @@ Antworten auf Deutsch, Schweizer Schreibung (ss statt ß).
 
 ## Zweck
 
-Produktseite der App NS4 Buddy (iPad und Android) mit Datenschutzerklärung. Live: https://thwnet.github.io/ns4-buddy/
+Produktseite der App NS4 Buddy (iPad, iPhone und Android-Tablets, für Nord Stage 4 und 3 und Nord Electro 7 und 6) mit Datenschutzerklärung. Live: https://thwnet.github.io/ns4-buddy/
 
 Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt es unter `~/dev/music-apps/ns4-buddy-website`. Der Mac-Ordner `~/dev/music-apps/ns4-buddy` ist dagegen die iPad-App (`thwnet/iPad-NS4`).
 
@@ -29,6 +29,12 @@ Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt
 - FAQ (`#faq`): `<details>`/`<summary>`, öffnet beim Tipp, ohne JS. Die Antworten stützen sich auf `datenschutz.html` (Kauf nach 60 Tagen, kein Konto, Daten auf dem Gerät, Sicherung, Export). Ändert sich dort etwas, die FAQ mitziehen. Antworten bleiben reiner Text, weil die Sprachumschaltung `textContent` setzt.
 - «Follow SGTM» (`#follow`): Link zum YouTube-Kanal der Dachmarke SGTM, `https://www.youtube.com/@SGTMapps`. Facebook ist vorerst bewusst weggelassen (Stand 15. Dezember 2026). Das Symbol steht als SVG im Link, der übersetzbare Text in einem `<span>`.
 
+## Use Cases und Marketing
+
+- Beides liegt im privaten Repo `thwnet/ns4-buddy-plan-all-platforms`, auf dem Mac `~/dev/music-apps/ns4-buddy-plan-all-platforms`: `USE_CASES.md` und `marketing/` (Einstieg `marketing/README.md`).
+- Vor neuen Texten auf der Seite dort lesen. Die Seite stützt sich auf diese Use Cases und Claims.
+- Kein Marketingmaterial in dieses Repo legen: Es ist öffentlich und geht über GitHub Pages live.
+
 ## Deploy
 
 GitHub Pages aus `main`, Stammordner. Ein Merge in `main` ist nach etwa einer Minute live. Kein Build-Schritt. Lokal prüfen: `index.html` im Browser öffnen oder `python3 -m http.server`.
@@ -38,6 +44,7 @@ GitHub Pages aus `main`, Stammordner. Ein Merge in `main` ist nach etwa einer Mi
 - Die Datenschutz-URL `https://thwnet.github.io/ns4-buddy/datenschutz.html` ist die Datenschutz-Adresse für App Store und Play Store. Dateiname und Anker nicht ändern.
 - Die Android-App verlinkt die Seite in der Hilfe (`HelpScreen.kt`, `WEBSITE`), die iPad-App hat seit 1.6.6 ebenfalls einen Link zur Produktseite in der Hilfe.
 - Store-Links: App Store `id6820292814`, Google Play `com.twa03.ns4buddy`.
+- Die Seite steht auf dem Stand von iOS 1.8.0 und Android 0.1.15. Android immer als «Android-Tablets» nennen, Smartphones unterstützt die App nicht. Die Loopstation gibt es nur für den Nord Stage 4 und 3, auf iPad und Android-Tablets.
 - Inhalt folgt den Apps: Neue Funktionen der iPad-App (`thwnet/iPad-NS4`, `docs/ENTWICKLUNG.md`) oder der Android-App (`thwnet/NS4-Buddy-Android`) hier nachführen, wenn sie für Nutzer sichtbar sind oder Daten betreffen (Datenschutz).
 
 ## Arbeitsweise
