@@ -33,6 +33,7 @@ Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt
 
 - Schnelle Hilfe für Kunden mit NS4 Buddy bis 1.8.1 (Meldung Richard Nelson, 21. Dezember 2026): Der HTML-Export des Nord Sound Managers enthält nur die Partition `Program`, keine Live-Plätze. Die Seite hängt vor `</table>` Zeilen `Live` / leer / `n` / `Live n` an, mit so vielen Zellen wie die Kopfzeile (Stage 4: 8, Stage 3 und Electro 7: 5, Electro 6: 4). Das Modell wird aus dem Dateinamen erraten. Hat die Datei schon Live-Zeilen, ändert sie nichts.
 - Läuft nur im Browser (FileReader, Blob-Download), nichts geht an einen Server. So steht es auch in `datenschutz.html` unter «Diese Website».
+- Gleiches Design wie `index.html` (Kopf mit Logo, Sprache, Hell/Dunkel, rote Knöpfe, Fusszeile). Das Logo liegt dafür auch als `bilder/icon.png`, in `index.html` bleibt es Base64. Das Skript steht in einer Funktion, weil ein globales `var status` mit `window.status` kollidiert.
 - Verlinkt aus der FAQ. Ab App-Version 1.8.2 ergänzt die App die Live-Plätze selbst; die Seite kann dann bleiben oder später weg.
 
 ## Use Cases und Marketing
