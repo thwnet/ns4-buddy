@@ -29,6 +29,12 @@ Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt
 - FAQ (`#faq`): `<details>`/`<summary>`, öffnet beim Tipp, ohne JS. Die Antworten stützen sich auf `datenschutz.html` (Kauf nach 60 Tagen, kein Konto, Daten auf dem Gerät, Sicherung, Export). Ändert sich dort etwas, die FAQ mitziehen. Antworten bleiben reiner Text, weil die Sprachumschaltung `textContent` setzt.
 - «Follow SGTM» (`#follow`): Link zum YouTube-Kanal der Dachmarke SGTM, `https://www.youtube.com/@SGTMapps`. Facebook ist vorerst bewusst weggelassen (Stand 15. Dezember 2026). Das Symbol steht als SVG im Link, der übersetzbare Text in einem `<span>`.
 
+## Live-Plätze ergänzen (`live-slots.html`)
+
+- Schnelle Hilfe für Kunden mit NS4 Buddy bis 1.8.1 (Meldung Richard Nelson, 21. Dezember 2026): Der HTML-Export des Nord Sound Managers enthält nur die Partition `Program`, keine Live-Plätze. Die Seite hängt vor `</table>` Zeilen `Live` / leer / `n` / `Live n` an, mit so vielen Zellen wie die Kopfzeile (Stage 4: 8, Stage 3 und Electro 7: 5, Electro 6: 4). Das Modell wird aus dem Dateinamen erraten. Hat die Datei schon Live-Zeilen, ändert sie nichts.
+- Läuft nur im Browser (FileReader, Blob-Download), nichts geht an einen Server. So steht es auch in `datenschutz.html` unter «Diese Website».
+- Verlinkt aus der FAQ. Ab App-Version 1.8.2 ergänzt die App die Live-Plätze selbst; die Seite kann dann bleiben oder später weg.
+
 ## Use Cases und Marketing
 
 - Beides liegt im privaten Repo `thwnet/ns4-buddy-plan-all-platforms`, auf dem Mac `~/dev/music-apps/ns4-buddy-plan-all-platforms`: `USE_CASES.md` und `marketing/` (Einstieg `marketing/README.md`).

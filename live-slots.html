@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NS4 Buddy – Add Live slots to a Nord program list</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("ns4-theme"); } catch (e) {}
+      if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+  <style>
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c0c0e;
+      --text: #f4f4f5;
+      --soft: #a1a1aa;
+      --link: #f0b4b8;
+      --chip: #2a2a2e;
+      --chip-text: #fff;
+      --ok: #86efac;
+      --warn: #fca5a5;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f5f2;
+      --text: #1c1c1c;
+      --soft: #5c5c63;
+      --link: #7a2430;
+      --chip: #e4e1db;
+      --chip-text: #1c1c1c;
+      --ok: #166534;
+      --warn: #991b1b;
+    }
+    body { margin: 0; font: 18px/1.55 "Iowan Old Style", Palatino, Georgia, serif; color: var(--text); background: var(--bg); }
+    main { max-width: 40rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+    h1 { font-weight: 600; font-size: 2.1rem; letter-spacing: -0.02em; margin: 0 0 0.3rem; }
+    h2 { font-size: 1.25rem; margin: 2.2rem 0 0.5rem; }
+    p, li { margin: 0.55rem 0; }
+    ol { padding-left: 1.4rem; }
+    a { color: var(--link); }
+    .meta { color: var(--soft); }
+    nav { margin: 1.2rem 0 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; }
+    nav button, .theme button {
+      font: inherit;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--soft);
+      padding: 0.35rem 0.6rem;
+    }
+    nav button[aria-pressed="true"] { color: var(--chip-text); background: var(--chip); }
+    .theme { margin-left: auto; display: flex; gap: 0.35rem; }
+    @media (max-width: 640px) {
+      .theme { margin-left: 0; flex-basis: 100%; }
+    }
+    .tool { background: var(--chip); border-radius: 14px; padding: 1.2rem 1.3rem; margin: 1.4rem 0; }
+    .tool label { display: block; margin: 0.4rem 0 0.2rem; font-weight: 600; }
+    .tool input, .tool select { font: inherit; font-size: 1rem; color: var(--text); max-width: 100%; }
+    .tool select { background: var(--bg); border: 1px solid var(--soft); border-radius: 8px; padding: 0.3rem 0.5rem; }
+    #save {
+      font: inherit;
+      margin-top: 1rem;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.55rem 1rem;
+      cursor: pointer;
+      background: var(--link);
+      color: var(--bg);
+      font-weight: 600;
+    }
+    #save[disabled] { opacity: 0.4; cursor: default; }
+    #status { min-height: 1.6em; }
+    #status.ok { color: var(--ok); }
+    #status.warn { color: var(--warn); }
+  </style>
+</head>
+<body>
+<main>
+  <p class="meta"><a href="./" data-de="← NS4 Buddy" data-en="← NS4 Buddy" data-it="← NS4 Buddy" data-es="← NS4 Buddy">← NS4 Buddy</a></p>
+  <h1 data-de="Live-Plätze ergänzen" data-en="Add Live slots" data-it="Aggiungere i posti Live" data-es="Añadir los puestos Live">Add Live slots</h1>
+  <p class="meta" data-de="Für Programmlisten aus dem Nord Sound Manager" data-en="For program lists from Nord Sound Manager" data-it="Per le liste programmi di Nord Sound Manager" data-es="Para listas de programas de Nord Sound Manager">For program lists from Nord Sound Manager</p>
+
+  <nav aria-label="Language">
+    <button type="button" data-lang="en">English</button>
+    <button type="button" data-lang="de">Deutsch</button>
+    <button type="button" data-lang="it">Italiano</button>
+    <button type="button" data-lang="es">Español</button>
+    <span class="theme">
+      <button type="button" data-theme-set="dark" data-de="Dunkel" data-en="Dark" data-it="Scuro" data-es="Oscuro">Dark</button>
+      <button type="button" data-theme-set="light" data-de="Hell" data-en="Light" data-it="Chiaro" data-es="Claro">Light</button>
+    </span>
+  </nav>
+
+  <p data-de="Die HTML-Programmliste aus dem Nord Sound Manager enthält nur die Programme, keine Live-Plätze. Importierst du sie in NS4 Buddy, fehlen darum die Songs für Live 1 bis 8. Diese Seite hängt sie an. Danach importierst du die neue Datei wie gewohnt."
+     data-en="The HTML program list from Nord Sound Manager contains only the programs, no Live slots. When you import it into NS4 Buddy, the songs for Live 1 to 8 are missing. This page adds them. Then import the new file as usual."
+     data-it="La lista programmi HTML di Nord Sound Manager contiene solo i programmi, nessun posto Live. Importandola in NS4 Buddy mancano quindi i brani per Live da 1 a 8. Questa pagina li aggiunge. Poi importa il nuovo file come al solito."
+     data-es="La lista de programas HTML de Nord Sound Manager contiene solo los programas, ningún puesto Live. Al importarla en NS4 Buddy faltan los temas para Live 1 a 8. Esta página los añade. Después importa el nuevo archivo como siempre.">The HTML program list from Nord Sound Manager contains only the programs, no Live slots. When you import it into NS4 Buddy, the songs for Live 1 to 8 are missing. This page adds them. Then import the new file as usual.</p>
+
+  <div class="tool">
+    <label for="file" data-de="1. HTML-Datei aus dem Nord Sound Manager" data-en="1. HTML file from Nord Sound Manager" data-it="1. File HTML di Nord Sound Manager" data-es="1. Archivo HTML de Nord Sound Manager">1. HTML file from Nord Sound Manager</label>
+    <input type="file" id="file" accept=".html,.htm,text/html">
+
+    <label for="model" data-de="2. Modell" data-en="2. Model" data-it="2. Modello" data-es="2. Modelo">2. Model</label>
+    <select id="model">
+      <option value="8">Nord Stage 4 – Live 1–8</option>
+      <option value="5">Nord Stage 3 – Live 1–5</option>
+      <option value="5">Nord Electro 7 – Live 1–5</option>
+      <option value="4">Nord Electro 6 – Live 1–4</option>
+    </select>
+
+    <div>
+      <button type="button" id="save" disabled data-de="3. Ergänzte Datei sichern" data-en="3. Save the completed file" data-it="3. Salva il file completato" data-es="3. Guardar el archivo completado">3. Save the completed file</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+
+  <h2 data-de="Danach" data-en="Then" data-it="Dopo" data-es="Después">Then</h2>
+  <ol>
+    <li data-de="Die neue Datei endet auf «with Live.html». Lege sie in Dateien oder iCloud Drive."
+        data-en="The new file ends in “with Live.html”. Put it in Files or iCloud Drive."
+        data-it="Il nuovo file finisce con «with Live.html». Mettilo in File o iCloud Drive."
+        data-es="El nuevo archivo termina en «with Live.html». Ponlo en Archivos o iCloud Drive.">The new file ends in “with Live.html”. Put it in Files or iCloud Drive.</li>
+    <li data-de="In NS4 Buddy: Setlist-Menü, Import, Datei wählen. Die Live-Songs stehen am Ende der neuen Setlist."
+        data-en="In NS4 Buddy: setlist menu, Import, choose the file. The Live songs are at the end of the new setlist."
+        data-it="In NS4 Buddy: menu della setlist, Importa, scegli il file. I brani Live sono alla fine della nuova setlist."
+        data-es="En NS4 Buddy: menú de la setlist, Importar, elige el archivo. Los temas Live están al final de la nueva setlist.">In NS4 Buddy: setlist menu, Import, choose the file. The Live songs are at the end of the new setlist.</li>
+    <li data-de="Ab NS4 Buddy 1.8.2 ergänzt die App die Live-Plätze beim Import selbst."
+        data-en="From NS4 Buddy 1.8.2 on, the app adds the Live slots itself when importing."
+        data-it="Da NS4 Buddy 1.8.2 l'app aggiunge i posti Live da sola durante l'import."
+        data-es="A partir de NS4 Buddy 1.8.2 la app añade los puestos Live sola al importar.">From NS4 Buddy 1.8.2 on, the app adds the Live slots itself when importing.</li>
+  </ol>
+
+  <p class="meta" data-de="Die Datei bleibt auf deinem Gerät. Diese Seite schickt nichts an einen Server."
+     data-en="The file stays on your device. This page sends nothing to a server."
+     data-it="Il file resta sul tuo dispositivo. Questa pagina non invia nulla a un server."
+     data-es="El archivo se queda en tu dispositivo. Esta página no envía nada a ningún servidor.">The file stays on your device. This page sends nothing to a server.</p>
+  <p class="meta"><a href="datenschutz.html" data-de="Datenschutz" data-en="Privacy" data-it="Privacy" data-es="Privacidad">Privacy</a></p>
+</main>
+
+<script>
+  (function () {
+    var messages = {
+      en: {
+        ready: "Found {programs} programs. Ready to add Live 1–{count}.",
+        hasLive: "This file already has Live slots. Nothing to add, import it as it is.",
+        noTable: "This is not a Nord program list. Export it in Nord Sound Manager with the HTML list.",
+        saved: "Saved: {name}"
+      },
+      de: {
+        ready: "{programs} Programme gefunden. Bereit, Live 1–{count} anzuhängen.",
+        hasLive: "Diese Datei hat schon Live-Plätze. Nichts zu ergänzen, importiere sie so.",
+        noTable: "Das ist keine Nord-Programmliste. Exportiere sie im Nord Sound Manager als HTML-Liste.",
+        saved: "Gesichert: {name}"
+      },
+      it: {
+        ready: "Trovati {programs} programmi. Pronto ad aggiungere Live 1–{count}.",
+        hasLive: "Questo file ha già i posti Live. Niente da aggiungere, importalo così.",
+        noTable: "Questa non è una lista programmi del Nord. Esportala in Nord Sound Manager come lista HTML.",
+        saved: "Salvato: {name}"
+      },
+      es: {
+        ready: "{programs} programas encontrados. Listo para añadir Live 1–{count}.",
+        hasLive: "Este archivo ya tiene puestos Live. No hay nada que añadir, impórtalo tal cual.",
+        noTable: "Esto no es una lista de programas del Nord. Expórtala en Nord Sound Manager como lista HTML.",
+        saved: "Guardado: {name}"
+      }
+    };
+    var lang = "en";
+    var source = null;
+    var fileName = "";
+    var lastStatus = null;
+
+    var fileInput = document.getElementById("file");
+    var modelSelect = document.getElementById("model");
+    var saveButton = document.getElementById("save");
+    var status = document.getElementById("status");
+
+    function plain(cell) {
+      var div = document.createElement("div");
+      div.innerHTML = cell.replace(/<[^>]+>/g, " ");
+      return div.textContent.replace(/\s+/g, " ").trim().toLowerCase();
+    }
+
+    // Liest die Tabelle wie NS4 Buddy: Kopfzeile mit Name, Bank und Location.
+    function analyse(html) {
+      var lower = html.toLowerCase();
+      var rowPattern = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+      var match, header = null, headerEnd = -1, programs = 0, hasLive = false;
+      while ((match = rowPattern.exec(html)) !== null) {
+        var cells = match[1].split(/<t[hd][^>]*>/i).slice(1).map(plain);
+        if (!header) {
+          if (cells.indexOf("name") >= 0 && cells.indexOf("bank") >= 0 && cells.indexOf("location") >= 0) {
+            header = cells;
+            headerEnd = rowPattern.lastIndex;
+          }
+          continue;
+        }
+        var partition = header.indexOf("partition");
+        var value = partition >= 0 ? (cells[partition] || "") : "program";
+        if (value.indexOf("live") >= 0) hasLive = true;
+        else if (cells[header.indexOf("name")]) programs += 1;
+      }
+      if (!header || header.indexOf("partition") < 0) return null;
+      var tableEnd = lower.indexOf("</table>", headerEnd);
+      if (tableEnd < 0) return null;
+      return { header: header, tableEnd: tableEnd, programs: programs, hasLive: hasLive };
+    }
+
+    function liveRows(header, count) {
+      var rows = "";
+      for (var n = 1; n <= count; n++) {
+        var cells = header.map(function (column) {
+          if (column === "partition") return "Live";
+          if (column === "location") return String(n);
+          if (column === "name") return "Live " + n;
+          return "";
+        });
+        rows += "    <tr>\n" + cells.map(function (c) { return "      <td>" + c + "</td>\n"; }).join("") + "    </tr>\n";
+      }
+      return rows;
+    }
+
+    function show(key, values, kind) {
+      lastStatus = key ? { key: key, values: values || {}, kind: kind } : null;
+      if (!key) { status.textContent = ""; status.className = ""; return; }
+      var text = messages[lang][key];
+      Object.keys(values || {}).forEach(function (k) { text = text.replace("{" + k + "}", values[k]); });
+      status.textContent = text;
+      status.className = kind || "";
+    }
+
+    function refresh() {
+      saveButton.disabled = true;
+      if (source === null) { show(null); return; }
+      var info = analyse(source);
+      if (!info) { show("noTable", {}, "warn"); return; }
+      if (info.hasLive) { show("hasLive", {}, "warn"); return; }
+      show("ready", { programs: info.programs, count: modelSelect.value }, "ok");
+      saveButton.disabled = false;
+    }
+
+    function guessModel(name) {
+      var n = name.toLowerCase();
+      var options = modelSelect.options;
+      for (var i = 0; i < options.length; i++) {
+        var title = options[i].textContent.split(" – ")[0].toLowerCase();
+        if (n.indexOf(title) >= 0) { modelSelect.selectedIndex = i; return; }
+      }
+    }
+
+    fileInput.addEventListener("change", function () {
+      var file = fileInput.files && fileInput.files[0];
+      source = null;
+      if (!file) { refresh(); return; }
+      fileName = file.name;
+      guessModel(fileName);
+      var reader = new FileReader();
+      reader.onload = function () { source = String(reader.result); refresh(); };
+      reader.readAsText(file, "utf-8");
+    });
+
+    modelSelect.addEventListener("change", refresh);
+
+    saveButton.addEventListener("click", function () {
+      var info = source === null ? null : analyse(source);
+      if (!info || info.hasLive) { refresh(); return; }
+      var count = parseInt(modelSelect.value, 10);
+      var result = source.slice(0, info.tableEnd) + liveRows(info.header, count) + source.slice(info.tableEnd);
+      var base = fileName.replace(/\.html?$/i, "");
+      var name = base + " with Live.html";
+      var blob = new Blob([result], { type: "text/html;charset=utf-8" });
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = name;
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(function () { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
+      show("saved", { name: name }, "ok");
+    });
+
+    function setLang(id) {
+      lang = messages[id] ? id : "en";
+      document.documentElement.setAttribute("lang", lang);
+      document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
+        el.textContent = el.getAttribute("data-" + lang);
+      });
+      document.querySelectorAll("nav button[data-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+      var privacy = document.querySelector("a[href^='datenschutz']");
+      if (privacy) privacy.setAttribute("href", "datenschutz.html#" + lang);
+      if (lastStatus) show(lastStatus.key, lastStatus.values, lastStatus.kind);
+    }
+
+    function setTheme(next) {
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("ns4-theme", next); } catch (e) {}
+      document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-theme-set") === next ? "true" : "false");
+      });
+    }
+
+    document.querySelectorAll("nav button[data-lang]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-lang");
+        try { localStorage.setItem("ns4-lang", id); } catch (e) {}
+        setLang(id);
+      });
+    });
+    document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+      b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-set")); });
+    });
+
+    var saved = null;
+    try { saved = localStorage.getItem("ns4-lang"); } catch (e) {}
+    setLang(saved || "en");
+    setTheme(document.documentElement.getAttribute("data-theme"));
+  })();
+</script>
+</body>
+</html>
