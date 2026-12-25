@@ -27,6 +27,8 @@ Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt
 ## Abschnitte unter den Screenshots
 
 - FAQ (`#faq`): `<details>`/`<summary>`, öffnet beim Tipp, ohne JS. Die Antworten stützen sich auf `datenschutz.html` (Kauf nach 60 Tagen, kein Konto, Daten auf dem Gerät, Sicherung, Export). Ändert sich dort etwas, die FAQ mitziehen. Antworten bleiben reiner Text, weil die Sprachumschaltung `textContent` setzt.
+- Die FAQ wächst aus Supportfällen. Die Antworttexte dazu liegen im Repo der iPad-App unter `antworten/` (nicht öffentlich). Seit 25. Dezember 2026 aus Supportfällen: Nord wechselt das Programm nicht (MIDI-Menü, beim Stage 4 ist Ctrl ab Werk Off), PDFs aus iCloud Drive, Box, Dropbox oder Google Drive (iPadOS fragt beim ersten Tipp auf Box, ob es aktiviert werden soll; Test Thomas), zwei Synths auf dem Electro (der Electro hat nur eine Synth-Sektion, darum mit den Klängen vom iPad oder iPhone), Vergleich mit BandHelper (ersetzt es nicht vollständig, Formulierung Thomas), Tastatur geht beim Songnamen zu (behoben in 1.9.1).
+- Vor einer Antwort mit Versionsnummer die Version im Store prüfen: `curl -s "https://itunes.apple.com/lookup?id=6820292814&country=us"` liefert `version` und `releaseNotes`.
 - «Follow SGTM» (`#follow`): Link zum YouTube-Kanal der Dachmarke SGTM, `https://www.youtube.com/@SGTMapps`. Facebook ist vorerst bewusst weggelassen (Stand 15. Dezember 2026). Das Symbol steht als SVG im Link, der übersetzbare Text in einem `<span>`.
 
 ## Live-Plätze ergänzen (`live-slots.html`)
@@ -51,7 +53,7 @@ GitHub Pages aus `main`, Stammordner. Ein Merge in `main` ist nach etwa einer Mi
 - Die Datenschutz-URL `https://thwnet.github.io/ns4-buddy/datenschutz.html` ist die Datenschutz-Adresse für App Store und Play Store. Dateiname und Anker nicht ändern.
 - Die Android-App verlinkt die Seite in der Hilfe (`HelpScreen.kt`, `WEBSITE`), die iPad-App hat seit 1.6.6 ebenfalls einen Link zur Produktseite in der Hilfe.
 - Store-Links: App Store `id6820292814`, Google Play `com.twa03.ns4buddy`.
-- Die Seite steht auf dem Stand von iOS 1.8.0 und Android 0.1.15. Android immer als «Android-Tablets» nennen, Smartphones unterstützt die App nicht. Die Loopstation gibt es nur für den Nord Stage 4 und 3, auf iPad und Android-Tablets.
+- Die Seite steht auf dem Stand von iOS 1.8.0 und Android 0.1.15, die FAQ nennt ausserdem die Klänge (Beta) und den Fix aus iOS 1.9.1 (seit 23. Dezember 2026 im Store). Android immer als «Android-Tablets» nennen, Smartphones unterstützt die App nicht. Die Loopstation gibt es nur für den Nord Stage 4 und 3, auf iPad und Android-Tablets.
 - Inhalt folgt den Apps: Neue Funktionen der iPad-App (`thwnet/iPad-NS4`, `docs/ENTWICKLUNG.md`) oder der Android-App (`thwnet/NS4-Buddy-Android`) hier nachführen, wenn sie für Nutzer sichtbar sind oder Daten betreffen (Datenschutz).
 
 ## Arbeitsweise
