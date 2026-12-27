@@ -14,7 +14,7 @@ Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt
 
 - `index.html`: die ganze Seite, statisch, ohne Build, ohne Framework. CSS und JS stehen inline, Logo und Titelbild als Base64 eingebettet (Datei ist darum gross).
 - `datenschutz.html`: Datenschutz, je Sprache ein Abschnitt mit Anker `#en`, `#de`, `#it`, `#es`.
-- `bilder/`: Screenshots, Store-Badges. Die iPad-Bilder sind quer (1024 × 768). `synth.jpg` (seit 27.12.2026, Wunsch Thomas) ist der Synth-Screenshot aus dem App Store (`iphone-7-synth.jpeg` im App-Repo unter `ns4buddy-files/app-store/screenshots/iphone/`), hochkant und verkleinert, darum mit `figure class="tall"` höchstens 300 px breit.
+- `bilder/`: Screenshots, Store-Badges. Die iPad-Bilder sind quer (1024 × 768). `synth.jpg` (seit 27.12.2026, Wahl Thomas) ist der Synth vom iPad im Schema Leder rot (`~/Desktop/ns4-buddy-temp/ipad-synth-1.jpeg`, 22.12.2026, Tab hiess damals noch «Sounds»), auf 1024 × 768 verkleinert.
 - `.nojekyll`: GitHub Pages liefert die Dateien unverändert aus.
 
 ## Sprachen und Darstellung
