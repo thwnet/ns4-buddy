@@ -13,7 +13,8 @@ Achtung Namen: Dieses Repo `thwnet/ns4-buddy` ist die Website. Auf dem Mac liegt
 ## Aufbau
 
 - `index.html`: die ganze Seite, statisch, ohne Build, ohne Framework. CSS und JS stehen inline, Logo und Titelbild als Base64 eingebettet (Datei ist darum gross).
-- `datenschutz.html`: Datenschutz, je Sprache ein Abschnitt mit Anker `#en`, `#de`, `#it`, `#es`.
+- `datenschutz.html`: Datenschutz, je Sprache ein Abschnitt mit Anker `#en`, `#de`, `#it`, `#es`. Seit 27.12.2026 im Stil von `index.html` (Kopf mit Logo, Hell/Dunkel, Sprachen als Knöpfe, Text in einer Karte, Wunsch Thomas). Die Sprache wählt weiter der Anker (`:target`), `scroll-margin-top` hält die Seite oben, damit der Kopf sichtbar bleibt.
+- Startseite seit 27.12.2026 (Wunsch Thomas «alle Features cool auflisten»): Abschnitt `#devices` (Läuft auf: iPad, iPhone, Android-Tablet, Android-Handy, dazu die vier Nord-Modelle) nach den Store-Knöpfen, Abschnitt `#features` (Karten mit Titel, Satz, Plattform-Pillen, Abzeichen «Beta» und «Soon») vor den Screenshots. «Soon» steht bei Funktionen, die erst mit iOS 1.9.3/1.9.4 kommen (Raster und Bänke, freie Sample-Instrumente, zweites Keyboard, MIDI Clock in der Loopstation). Ist die Version im Store, das Abzeichen und den Satz «Soon also …» entfernen. Sound-Apps (Audio Units) gibt es nur auf iPad und iPhone; der NS4 Buddy Synth läuft auch auf Android.
 - `bilder/`: Screenshots, Store-Badges. Die iPad-Bilder sind quer (1024 × 768). `synth.jpg` (seit 27.12.2026, Wahl Thomas) ist der Synth vom iPad im Schema Leder rot (`~/Desktop/ns4-buddy-temp/ipad-synth-1.jpeg`, 22.12.2026, Tab hiess damals noch «Sounds»), auf 1024 × 768 verkleinert.
 - `.nojekyll`: GitHub Pages liefert die Dateien unverändert aus.
 
@@ -53,7 +54,7 @@ GitHub Pages aus `main`, Stammordner. Ein Merge in `main` ist nach etwa einer Mi
 - Die Datenschutz-URL `https://thwnet.github.io/ns4-buddy/datenschutz.html` ist die Datenschutz-Adresse für App Store und Play Store. Dateiname und Anker nicht ändern.
 - Die Android-App verlinkt die Seite in der Hilfe (`HelpScreen.kt`, `WEBSITE`), die iPad-App hat seit 1.6.6 ebenfalls einen Link zur Produktseite in der Hilfe.
 - Store-Links: App Store `id6820292814`, Google Play `com.twa03.ns4buddy`.
-- Die Seite steht auf dem Stand von iOS 1.8.0 und Android 0.1.15, die FAQ nennt ausserdem die Klänge (Beta) und den Fix aus iOS 1.9.1 (seit 23. Dezember 2026 im Store). Android immer als «Android-Tablets» nennen, Smartphones unterstützt die App nicht. Die Loopstation gibt es nur für den Nord Stage 4 und 3, auf iPad und Android-Tablets.
+- Die Seite steht auf dem Stand von iOS 1.8.0 und Android 0.1.15, die FAQ nennt ausserdem die Klänge (Beta) und den Fix aus iOS 1.9.1 (seit 23. Dezember 2026 im Store). Android läuft auf Tablets und Handys (Entscheid Thomas 27.12.2026, die Seite nennt beide; die Android-App wurde bei den Play-Tests auf zwei Handys geprüft). Die Loopstation gibt es nur für den Nord Stage 4 und 3, auf iPad und Android-Tablets.
 - Inhalt folgt den Apps: Neue Funktionen der iPad-App (`thwnet/iPad-NS4`, `docs/ENTWICKLUNG.md`) oder der Android-App (`thwnet/NS4-Buddy-Android`) hier nachführen, wenn sie für Nutzer sichtbar sind oder Daten betreffen (Datenschutz).
 
 ## Arbeitsweise
